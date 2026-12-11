@@ -1,5 +1,6 @@
 # Python
 __pycache__/
+.pyre/
 *.py[cod]
 .venv/
 venv/
