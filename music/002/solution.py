@@ -1,4 +1,16 @@
 with open(0, "r") as f:
-    s = sum([int(line.strip()) for line in f.readlines()[1].split()])
+    values = list(map(int, f.read().split()))
+    limit = values[0]
 
-print(f"{s//3600}:{s%3600//60}:{s%3600%60}")
+events = longest = run_length = 0
+
+for sample in values[2:]:
+    if abs(sample) >= limit:
+        if run_length == 0:
+            events += 1
+        run_length += 1
+        longest = max(longest, run_length)
+    else:
+        run_length = 0
+
+print(events, longest)
