@@ -15,8 +15,7 @@ while position + r < l:
     for station in stations:
         if station > reachable:
             break
-        if station > next_position:
-            next_position = station
+        next_position = max(next_position, station)
 
     if next_position == position:
         print(-1)
